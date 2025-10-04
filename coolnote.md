@@ -190,3 +190,25 @@ func portscanner() {
 	}
 }
 ```
+
+
+### TCP Proxy
+Using io.Reader and io.Writer
+To create the examples in this section, you need to use two significant types
+that are crucial to essentially all input/output (I/O) tasks, whether you’re
+using TCP, HTTP, a filesystem, or any other means: io.Reader and io.Writer.
+Part of Go’s built-in io package, these types act as the cornerstone to any
+data transmission, local or networked. 
+
+example:
+```go
+type Reader interface {
+Read(p []byte) (n int, err error)
+}
+type Writer interface {
+Write(p []byte) (n int, err error)
+}
+```
+Both types are defined as interfaces, meaning they can’t be directly
+instantiated. Each type contains the definition of a single exported function:
+Read or Write. 

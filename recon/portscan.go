@@ -1,4 +1,4 @@
-package main
+package recon
 
 import (
 	"fmt"
@@ -8,10 +8,10 @@ import (
 	"time"
 )
 
-func worker(ports, results chan int, wg *sync.WaitGroup) {
+func Worker(ports, results chan int, wg *sync.WaitGroup) {
 	defer wg.Done()
 	for p := range ports {
-		address := fmt.Sprintf("scanme.nmap.org:%d", p)
+		address := fmt.Sprintf("xanadium.my.id:%d", p)
 		conn, err := net.DialTimeout("tcp", address, time.Millisecond*300)
 		if err != nil {
 			results <- 0
@@ -91,7 +91,7 @@ func worker(ports, results chan int, wg *sync.WaitGroup) {
 //			fmt.Printf("%d open\n", port)
 //		}
 //	}
-func portscanner() {
+func Portscanner() {
 	ports := make(chan int, 100)
 	results := make(chan int)
 	var openports []int
@@ -102,7 +102,7 @@ func portscanner() {
 	// Start workers
 	for i := 0; i < numWorkers; i++ {
 		wg.Add(1)
-		go worker(ports, results, &wg)
+		go Worker(ports, results, &wg)
 	}
 
 	// Feed ports

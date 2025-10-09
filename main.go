@@ -13,11 +13,22 @@ func main() {
 	reader := bufio.NewReader(os.Stdin)
 	for {
 		var UserChoice string
+		fmt.Println("============================================================")
+		fmt.Println(`
+ _____         _    _            _        _        _   _             
+|  __ \       | |  | |          | |      | |      | | (_)            
+| |  \/ ___   | |  | | ___  _ __| | _____| |_ __ _| |_ _  ___  _ __  
+| | __ / _ \  | |/\| |/ _ \| '__| |/ / __| __/ _` + "`" + ` | __| |/ _ \| '_ \ 
+| |_\ \ (_) | \  /\  / (_) | |  |   <\__ \ || (_| | |_| | (_) | | | |
+ \____/\___/   \/  \/ \___/|_|  |_|\_\___/\__\__,_|\__|_|\___/|_| |_|
 
-		fmt.Println("============== Go Tools ==============")
-		fmt.Println("1. Port Scanner (Reconnaissance)")
+`)
+
+		fmt.Println("(Reconnaissance)")
+		fmt.Println("1. Port Scanner")
+		fmt.Println("==============(Other tools coming soon!)==============")
 		fmt.Println("Exit")
-		fmt.Println("======================================")
+		fmt.Println("============================================================")
 		fmt.Println("(Input by index number, for exit just type exit)")
 		fmt.Printf("Choose the tools you want to use: ")
 

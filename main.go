@@ -26,11 +26,12 @@ func main() {
 
 		fmt.Println("(Reconnaissance)")
 		fmt.Println("1. Port Scanner")
+		fmt.Println("2. WebPort Echo")
 		fmt.Println("==============(Other tools coming soon!)==============")
 		fmt.Println("Exit")
 		fmt.Println("============================================================")
-		fmt.Println("(Input by index number, for exit just type exit)")
-		fmt.Printf("Choose the tools you want to use: ")
+		fmt.Println("(Input by index number for Tools, for others like exit just type exit)")
+		fmt.Printf("{/}Choose the tools you want to use: ")
 
 		//Replace the usage of Scanf with reader, because it leaves newline in the buffer
 		//Where it will skip the next input
@@ -45,6 +46,9 @@ func main() {
 		switch UserChoice {
 		case "1":
 			recon.Portscanner(reader)
+		case "2":
+			recon.WebEcho(reader)
+		// case "documentation":
 		case "exit":
 			fmt.Println("Auf Wiedersen!")
 			return

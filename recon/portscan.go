@@ -104,11 +104,11 @@ func Portscanner(reader *bufio.Reader) {
 	const maxport = 1024
 
 	// reader := bufio.NewReader(os.Stdin)
-	fmt.Printf("Input the Website Name or IP: ")
+	fmt.Printf("{/}Input the Website Name or IP: ")
 	RawHost, _ := reader.ReadString('\n')
 	host := strings.TrimSpace(RawHost)
 	if host == "" {
-		fmt.Println("No host provided, exiting...")
+		fmt.Println("{-}No host provided, exiting...")
 		return
 	}
 

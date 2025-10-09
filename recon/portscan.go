@@ -3,6 +3,7 @@ package recon
 import (
 	"bufio"
 	"fmt"
+	"log"
 	"net"
 	"sort"
 	"strconv"
@@ -131,8 +132,9 @@ func Portscanner(reader *bufio.Reader) {
 			openports = append(openports, port)
 		}
 	}
+	fmt.Println("Scanning Result: ")
 	sort.Ints(openports)
 	for _, port := range openports {
-		fmt.Printf("%d open\n", port)
+		log.Printf("{+}Port: %d open\n", port)
 	}
 }

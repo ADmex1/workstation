@@ -4,7 +4,6 @@ import (
 	"bufio"
 	"fmt"
 	"net"
-	"os"
 	"sort"
 	"strconv"
 	"strings"
@@ -96,7 +95,7 @@ func Worker(host string, ports, results chan int, wg *sync.WaitGroup) {
 //			fmt.Printf("%d open\n", port)
 //		}
 //	}
-func Portscanner() {
+func Portscanner(reader *bufio.Reader) {
 	ports := make(chan int, 100)
 	results := make(chan int)
 	var openports []int
@@ -104,10 +103,10 @@ func Portscanner() {
 	const numWorkers = 100
 	const maxport = 1024
 
-	reader := bufio.NewReader(os.Stdin)
+	// reader := bufio.NewReader(os.Stdin)
 	fmt.Printf("Input the Website Name or IP: ")
-	rawHost, _ := reader.ReadString('\n')
-	host := strings.TrimSpace(rawHost)
+	RawHost, _ := reader.ReadString('\n')
+	host := strings.TrimSpace(RawHost)
 	if host == "" {
 		fmt.Println("No host provided, exiting...")
 		return

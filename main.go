@@ -1,3 +1,4 @@
+// Version 1.0
 package main
 
 import (
@@ -31,7 +32,7 @@ func main() {
 		fmt.Println("Exit")
 		fmt.Println("============================================================")
 		fmt.Println("(Input by index number for Tools, for others like exit just type exit)")
-		fmt.Printf("{/}Choose the tools you want to use: ")
+		fmt.Print("{/}Choose the tools you want to use: ")
 
 		//Replace the usage of Scanf with reader, because it leaves newline in the buffer
 		//Where it will skip the next input

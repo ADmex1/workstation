@@ -1,3 +1,4 @@
+// Version 1.0
 package recon
 
 import (
@@ -12,6 +13,7 @@ import (
 	"time"
 )
 
+// Go Routine, create a job for the threads to perform portscanner, making it faster to get the Scan result
 func Worker(host string, ports, results chan int, wg *sync.WaitGroup) {
 	defer wg.Done()
 	for p := range ports {
@@ -108,15 +110,23 @@ func Portscanner(reader *bufio.Reader) {
 	fmt.Printf("{/}Input the Website Name or IP: ")
 	RawHost, _ := reader.ReadString('\n')
 	host := strings.TrimSpace(RawHost)
+	//Check if the input Empty or not
 	if host == "" {
-		fmt.Println("{-}No host provided, exiting...")
+		fmt.Println("{-}No Input Provided...")
 		return
 	}
+	//Checks if the Website/Port exists
+	WebHost, err := net.LookupHost(RawHost)
+	if err != nil {
+		log.Printf("{-}Website/Port not found/invalid\n %s:%v\n", WebHost, err)
+	}
 
+	//Handles the worker
 	for i := 0; i < numWorkers; i++ {
 		wg.Add(1)
 		go Worker(host, ports, results, &wg)
 	}
+	//Scanning till max Port
 	go func() {
 		for i := 1; i <= maxport; i++ {
 			ports <- i

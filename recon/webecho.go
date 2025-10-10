@@ -47,14 +47,14 @@ func WebEcho(reader *bufio.Reader) {
 	if err != nil {
 		log.Fatalln("{#}Unable to bind to port")
 	}
-	log.Println("{+}Listening on 0.0.0.0:" + port)
+	log.Print("{+}Listening on 0.0.0.0:" + port)
 	for {
 		// Wait for connection. Create net.Conn on connection established.
 		conn, err := listener.Accept()
-		log.Println("{!}Received connection")
 		if err != nil {
 			log.Fatalln("{-}Unable to accept connection")
 		}
+		log.Println("{!}Received connection")
 		// Handle the connection. Using goroutine for concurrency.
 
 		go Echo(conn)

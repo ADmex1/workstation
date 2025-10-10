@@ -12,6 +12,7 @@ import (
 
 func main() {
 	reader := bufio.NewReader(os.Stdin)
+
 	for {
 		var UserChoice string
 		fmt.Println("============================================================")
@@ -32,6 +33,7 @@ func main() {
 		fmt.Println("(Reconnaissance)")
 		fmt.Println("1. Port Scanner")
 		fmt.Println("2. WebPort Echo")
+		fmt.Println("3. Web Tcp Proxy")
 		fmt.Println("==============(Other tools coming soon!)==============")
 		fmt.Println("Exit")
 		fmt.Println("============================================================")
